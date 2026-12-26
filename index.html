@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NS Printify | Fast Campus Printing & Gate Delivery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    html { scroll-behavior: smooth; }
+    .toast-enter { animation: slideIn 0.25s ease-out; }
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+  <!-- Toast Container -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-xl shadow-lg text-sm font-medium"></div>
+
+  <!-- Navbar -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2 font-bold text-xl text-blue-700">
+        <i class="fa-solid fa-print"></i>
+        <span>NS Printify</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#services" class="hover:text-blue-700">Services</a>
+        <a href="#calculator" class="hover:text-blue-700">Calculator</a>
+        <a href="#order" class="hover:text-blue-700">Order Now</a>
+        <a href="#referrals" class="hover:text-blue-700">Referrals</a>
+        <button onclick="openAdminModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg font-semibold">
+          <i class="fa-solid fa-lock mr-1"></i> Admin
+        </button>
+      </nav>
+      <button onclick="toggleMobileMenu()" class="md:hidden text-slate-700 text-xl">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#services" onclick="toggleMobileMenu()" class="block py-1">Services & Pricing</a>
+      <a href="#calculator" onclick="toggleMobileMenu()" class="block py-1">Price Calculator</a>
+      <a href="#order" onclick="toggleMobileMenu()" class="block py-1">Order Now</a>
+      <a href="#referrals" onclick="toggleMobileMenu()" class="block py-1">Referrals & Rewards</a>
+      <button onclick="toggleMobileMenu(); openAdminModal();" class="w-full text-left py-1 text-blue-700 font-semibold">
+        <i class="fa-solid fa-lock mr-1"></i> Admin Panel
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="bg-gradient-to-br from-blue-700 to-blue-900 text-white py-14 px-4">
+    <div class="max-w-6xl mx-auto text-center">
+      <span class="inline-block bg-blue-600/60 border border-blue-400/40 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+        <i class="fa-solid fa-location-dot mr-1"></i> Women's Arts Gate & Hospital Gate
+      </span>
+      <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mb-4">
+        Fast Campus Printing & Gate Delivery
+      </h1>
+      <p class="text-blue-100 text-base md:text-lg max-w-2xl mx-auto mb-8">
+        Print smart. Save more. Order documents, passport photos, ID cards & binding online — collect at your preferred college gate slot.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-3">
+        <a href="#order" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-md transition">
+          <i class="fa-solid fa-file-arrow-up mr-2"></i> Order Now
+        </a>
+        <a href="#calculator" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-7 py-3.5 rounded-xl transition">
+          <i class="fa-solid fa-calculator mr-2"></i> Estimate Price
+        </a>
+      </div>
+      <div class="mt-8 flex flex-wrap justify-center gap-6 text-xs md:text-sm text-blue-100">
+        <span><i class="fa-regular fa-clock mr-1"></i> Morning: 8–9 AM</span>
+        <span><i class="fa-regular fa-clock mr-1"></i> Evening: 5–6 PM</span>
+        <span><i class="fa-solid fa-truck mr-1"></i> Free Delivery above ₹150</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Pricing -->
+  <section id="services" class="py-14 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Services & Pricing</h2>
+      <p class="text-slate-500 text-sm mt-1">Affordable student rates with clear handover options</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- B&W -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="flex justify-between items-start mb-3">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-file-lines"></i>
+          </div>
+          <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">A4 / A3</span>
+        </div>
+        <h3 class="font-bold text-lg mb-1">B&W Document Printing</h3>
+        <p class="text-sm text-slate-600 mb-3">Reports, notes, assignments. Standard, 2, 4, 6 or 8 pages per sheet.</p>
+        <ul class="text-sm font-semibold text-slate-800 space-y-1">
+          <li>• Single-side: ₹1.20 / page</li>
+          <li>• Double-side: ₹1.60 / sheet</li>
+        </ul>
+      </div>
+
+      <!-- Colour -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="flex justify-between items-start mb-3">
+          <div class="w-11 h-11 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">Vibrant</span>
+        </div>
+        <h3 class="font-bold text-lg mb-1">Colour Printing</h3>
+        <p class="text-sm text-slate-600 mb-3">Charts, PPT handouts, mixed colour pages & project fronts.</p>
+        <ul class="text-sm font-semibold text-slate-800 space-y-1">
+          <li>• Single-side: ₹10 / page</li>
+          <li>• Double-side: ₹20 / sheet</li>
+        </ul>
+      </div>
+
+      <!-- Passport Photos -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="flex justify-between items-start mb-3">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-camera-retro"></i>
+          </div>
+          <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">₹80 / 8 Photos</span>
+        </div>
+        <h3 class="font-bold text-lg mb-1">Passport & Stamp Photos</h3>
+        <p class="text-sm text-slate-600 mb-3">Upload a clear photo with a plain background. Multiple sets available.</p>
+        <ul class="text-sm font-semibold text-slate-800 space-y-1">
+          <li>• Passport / Stamp size: ₹80 for 8</li>
+        </ul>
+      </div>
+
+      <!-- ID Cards -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="flex justify-between items-start mb-3">
+          <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-id-card"></i>
+          </div>
+          <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-full">₹80 / Card</span>
+        </div>
+        <h3 class="font-bold text-lg mb-1">ID / Official Card Printing</h3>
+        <p class="text-sm text-slate-600 mb-3">Front & back upload. Only customer's own documents will be printed.</p>
+        <ul class="text-sm font-semibold text-slate-800 space-y-1">
+          <li>• Per Card: ₹80</li>
+        </ul>
+      </div>
+
+      <!-- Binding -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 md:col-span-2 lg:col-span-2">
+        <div class="flex justify-between items-start mb-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-full">Binding & Delivery</span>
+        </div>
+        <h3 class="font-bold text-lg mb-2">Binding Options & Gate Delivery</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div class="bg-slate-50 p-3 rounded-xl">
+            <p class="font-bold text-slate-900">Staple Binding</p>
+            <p class="text-slate-600">Free (up to 100 sheets)</p>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl">
+            <p class="font-bold text-slate-900">Spiral Binding</p>
+            <p class="text-slate-600">₹20 (up to 40 sheets)</p>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl">
+            <p class="font-bold text-slate-900">Record Binding</p>
+            <p class="text-slate-600">₹40 (record / project)</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-3">
+          <i class="fa-solid fa-circle-info mr-1 text-blue-600"></i>
+          Delivery charge: <strong>₹20</strong> for orders below ₹150. <strong>FREE</strong> for ₹150 and above!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Price Calculator -->
+  <section id="calculator" class="py-12 px-4 bg-white border-y border-slate-100">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl font-bold text-slate-900">Instant Price Calculator</h2>
+        <p class="text-slate-500 text-sm">Calculate exact cost including binding & delivery</p>
+      </div>
+
+      <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Service Type</label>
+            <select id="calcService" onchange="updateCalc()" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+              <option value="bw_single">A4 B&W Single-Side (₹1.20)</option>
+              <option value="bw_double">A4 B&W Double-Side (₹1.60)</option>
+              <option value="col_single">A4 Colour Single-Side (₹10)</option>
+              <option value="col_double">A4 Colour Double-Side (₹20)</option>
+              <option value="passport">Passport / Stamp Photos (₹80 / 8)</option>
+              <option value="idcard">ID / Official Card (₹80 / card)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Quantity (Pages / Sheets / Sets)</label>
+            <input id="calcQty" type="number" min="1" value="10" oninput="updateCalc()" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Binding Option</label>
+          <select id="calcBinding" onchange="updateCalc()" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+            <option value="0">None</option>
+            <option value="0_staple">Staple Binding — Free (up to 100 sheets)</option>
+            <option value="20">Spiral Binding — ₹20 (up to 40 sheets)</option>
+            <option value="40">Record Binding — ₹40</option>
+          </select>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-3">
+          <div class="text-sm text-slate-600 space-y-0.5 text-center sm:text-left">
+            <p>Subtotal: <strong id="calcSub">₹12.00</strong> | Binding: <strong id="calcBindCost">₹0</strong></p>
+            <p>Delivery: <strong id="calcDeliv" class="text-blue-700">₹20</strong> <span class="text-xs">(Free above ₹150)</span></p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs text-slate-500">Estimated Total</p>
+            <p id="calcTotal" class="text-2xl font-extrabold text-blue-700">₹32.00</p>
+          </div>
+        </div>
+        <button onclick="applyCalcToOrder()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+          Use This Estimate in Order Form ↓
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Form -->
+  <section id="order" class="py-14 px-4 max-w-3xl mx-auto">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Place Your Order</h2>
+      <p class="text-slate-500 text-sm mt-1">Saves directly to NS Printify order tracker</p>
+    </div>
+
+    <form id="orderForm" onsubmit="submitOrder(event)" class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Student Name *</label>
+          <input id="ordName" type="text" required placeholder="e.g. Arun Kumar" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Number *</label>
+          <input id="ordPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Service Details *</label>
+          <input id="ordService" type="text" required placeholder="e.g. A4 B&W Double-Side, 20 sheets" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Order Amount (₹) *</label>
+          <input id="ordAmount" type="number" min="1" step="0.5" required placeholder="e.g. 52" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Binding</label>
+          <select id="ordBinding" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="None">None</option>
+            <option value="Staple (Free)">Staple (Free)</option>
+            <option value="Spiral (₹20)">Spiral (₹20)</option>
+            <option value="Record (₹40)">Record (₹40)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Handover Gate *</label>
+          <select id="ordGate" required class="w-full p-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="Women's Arts Gate">Women's Arts Gate</option>
+            <option value="Hospital Gate">Hospital Gate</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Time Slot *</label>
+          <select id="ordSlot" required class="w-full p-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="Morning (8-9 AM)">Morning (8–9 AM)</option>
+            <option value="Evening (5-6 PM)">Evening (5–6 PM)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Referrer's WhatsApp Number <span class="text-slate-400 font-normal">(Optional)</span></label>
+        <input id="ordReferrer" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="Friend's 10-digit WhatsApp number" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm" />
+        <p class="text-[11px] text-slate-500 mt-1">Valid for new customers ordering ₹30+ once marked Paid. No self-referrals.</p>
+      </div>
+
+      <button id="submitBtn" type="submit" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold py-3.5 rounded-xl shadow transition">
+        <i class="fa-solid fa-paper-plane mr-2"></i> Submit Order
+      </button>
+    </form>
+
+    <div id="orderSuccess" class="hidden mt-5 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center">
+      <p class="font-bold text-emerald-800 text-lg">Order Placed Successfully!</p>
+      <p class="text-sm text-emerald-700 mt-1">Order ID: <strong id="successOrderId"></strong></p>
+      <a id="waSendLink" href="#" target="_blank" class="inline-block mt-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl">
+        <i class="fa-brands fa-whatsapp mr-1"></i> Send Files on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Referrals & Rewards -->
+  <section id="referrals" class="py-14 px-4 bg-blue-50 border-t border-blue-100">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Refer Friends & Win Free Prints</h2>
+        <p class="text-slate-600 text-sm mt-1">Referral counts once your new friend orders ₹30+ and pays.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-blue-100 text-center">
+          <div class="text-2xl font-extrabold text-blue-700 mb-1">1 Friend</div>
+          <p class="font-bold text-slate-800">1 Free Colour Page</p>
+          <p class="text-xs text-slate-500 mt-1">Both you and your friend get 1 free colour page!</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-blue-100 text-center">
+          <div class="text-2xl font-extrabold text-blue-700 mb-1">3 Friends</div>
+          <p class="font-bold text-slate-800">8 Passport Photos Free</p>
+          <p class="text-xs text-slate-500 mt-1">Worth ₹80 — redeemable once per student.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-blue-100 text-center">
+          <div class="text-2xl font-extrabold text-blue-700 mb-1">5 Friends</div>
+          <p class="font-bold text-slate-800">Priority Order Badge</p>
+          <p class="text-xs text-slate-500 mt-1">Fast-track processing on your orders.</p>
+        </div>
+      </div>
+
+      <!-- Check My Referrals -->
+      <div class="bg-white max-w-md mx-auto p-6 rounded-2xl shadow-sm border border-blue-100">
+        <h3 class="font-bold text-slate-900 mb-2 text-center">Check My Referrals & Rewards</h3>
+        <div class="flex gap-2">
+          <input id="refCheckPhone" type="tel" maxlength="10" placeholder="Enter your 10-digit WhatsApp" class="flex-1 p-2.5 rounded-xl border border-slate-300 text-sm" />
+          <button onclick="checkMyReferrals()" class="bg-blue-700 hover:bg-blue-800 text-white font-semibold px-4 py-2.5 rounded-xl text-sm">Check</button>
+        </div>
+        <div id="refResult" class="hidden mt-4 pt-4 border-t border-slate-100 text-sm space-y-2">
+          <p class="flex justify-between"><span>Qualifying Paid Referrals:</span> <strong id="refCount" class="text-blue-700 text-lg">0</strong></p>
+          <div class="space-y-1.5 text-xs">
+            <p id="rew1" class="flex justify-between p-2 rounded-lg bg-slate-50"><span>1 Friend — Free Colour Page</span><span class="font-bold">Locked</span></p>
+            <p id="rew3" class="flex justify-between p-2 rounded-lg bg-slate-50"><span>3 Friends — 8 Passport Photos</span><span class="font-bold">Locked</span></p>
+            <p id="rew5" class="flex justify-between p-2 rounded-lg bg-slate-50"><span>5 Friends — Priority Badge</span><span class="font-bold">Locked</span></p>
+          </div>
+          <p class="text-[11px] text-slate-400 text-center">Privacy safe: Friends' personal details are never shown.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="fixed inset-0 bg-slate-900/60 hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold text-slate-900"><i class="fa-solid fa-shield-halved text-blue-700 mr-2"></i>Admin Panel</h3>
+        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 text-xl"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Login Box -->
+      <div id="adminLoginBox" class="max-w-xs mx-auto py-8 text-center space-y-3">
+        <p class="text-sm text-slate-600">Enter Admin PIN to manage orders & payouts</p>
+        <input id="adminPinInput" type="password" placeholder="Admin PIN" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm text-center" />
+        <button onclick="adminLogin()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl text-sm">Login</button>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="adminDashboard" class="hidden space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <p class="text-xs text-slate-500">Connected to Google Sheets Live Backend</p>
+          <button onclick="fetchAdminOrders()" class="bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold">
+            <i class="fa-solid fa-rotate mr-1"></i> Refresh
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="p-2">OrderID</th>
+                <th class="p-2">Name / Phone</th>
+                <th class="p-2">Service</th>
+                <th class="p-2">Amt</th>
+                <th class="p-2">Referrer</th>
+                <th class="p-2">Status</th>
+                <th class="p-2">Reward</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6 px-4">
+    <p class="font-semibold text-white mb-1">NS Printify — Print Smart. Save More.</p>
+    <p>Handover: Women's Arts Gate & Hospital Gate • Morning (8–9 AM) & Evening (5–6 PM)</p>
+  </footer>
+
+  <script>
+    // Permanent Live Google Apps Script Backend URL
+    const API_URL = 'https://script.google.com/macros/s/AKfycby1vnQWCqOY3198p7nFLwskIAB4pNCxGOYCQDI8auT6LlqCgvIWEz1fDe732vbpg45u/exec';
+    const ADMIN_WA = '+919360798362'; // Replace with your WhatsApp number (with 91)
+    let currentAdminPin = '';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Calculator
+    function updateCalc() {
+      const svc = document.getElementById('calcService').value;
+      const qty = Math.max(1, Number(document.getElementById('calcQty').value) || 1);
+      const bindVal = document.getElementById('calcBinding').value;
+
+      const rates = {
+        bw_single: 1.2,
+        bw_double: 1.6,
+        col_single: 10,
+        col_double: 20,
+        passport: 80,
+        idcard: 80
+      };
+      const sub = rates[svc] * qty;
+      const bindCost = bindVal === '20' ? 20 : bindVal === '40' ? 40 : 0;
+      const beforeDeliv = sub + bindCost;
+      const deliv = beforeDeliv >= 150 ? 0 : 20;
+      const total = beforeDeliv + deliv;
+
+      document.getElementById('calcSub').textContent = '₹' + sub.toFixed(2);
+      document.getElementById('calcBindCost').textContent = '₹' + bindCost;
+      document.getElementById('calcDeliv').textContent = deliv === 0 ? 'FREE' : '₹20';
+      document.getElementById('calcTotal').textContent = '₹' + total.toFixed(2);
+    }
+    updateCalc();
+
+    function applyCalcToOrder() {
+      const svcSelect = document.getElementById('calcService');
+      const svcText = svcSelect.options[svcSelect.selectedIndex].text.split('(')[0].trim();
+      const qty = document.getElementById('calcQty').value;
+      const totalText = document.getElementById('calcTotal').textContent.replace('₹', '');
+      document.getElementById('ordService').value = `${svcText} x ${qty}`;
+      document.getElementById('ordAmount').value = totalText;
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      showToast('Estimate copied to Order Form!');
+    }
+
+    // Submit Order
+    async function submitOrder(e) {
+      e.preventDefault();
+      const phone = document.getElementById('ordPhone').value.trim();
+      const ref = document.getElementById('ordReferrer').value.trim();
+      if (ref && ref === phone) {
+        showToast('Self-referral is not allowed!');
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      const payload = {
+        action: 'createOrder',
+        name: document.getElementById('ordName').value.trim(),
+        whatsapp: phone,
+        service: document.getElementById('ordService').value.trim(),
+        amount: Number(document.getElementById('ordAmount').value) || 0,
+        binding: document.getElementById('ordBinding').value,
+        delivery: (Number(document.getElementById('ordAmount').value) || 0) >= 150 ? 0 : 20,
+        gate: document.getElementById('ordGate').value,
+        timeSlot: document.getElementById('ordSlot').value,
+        referrer: ref
+      };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById('successOrderId').textContent = data.orderId;
+          const waMsg = encodeURIComponent(`Hi NS Printify! Order ID: ${data.orderId}\nName: ${payload.name}\nService: ${payload.service}\nAmount: ₹${payload.amount}\nGate: ${payload.gate} (${payload.timeSlot})\nI am sending my files here.`);
+          document.getElementById('waSendLink').href = `https://wa.me/${ADMIN_WA}?text=${waMsg}`;
+          document.getElementById('orderSuccess').classList.remove('hidden');
+          document.getElementById('orderForm').reset();
+          showToast('Order placed! ID: ' + data.orderId);
+        } else {
+          showToast('Error: ' + (data.error || 'Could not save order'));
+        }
+      } catch (err) {
+        showToast('Network error. Please try again.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> Submit Order';
+      }
+    }
+
+    // Check Referrals
+    async function checkMyReferrals() {
+      const phone = document.getElementById('refCheckPhone').value.replace(/\D/g, '').slice(-10);
+      if (phone.length !== 10) {
+        showToast('Enter a valid 10-digit WhatsApp number');
+        return;
+      }
+      try {
+        const res = await fetch(`${API_URL}?action=checkReferral&phone=${phone}`);
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById('refResult').classList.remove('hidden');
+          document.getElementById('refCount').textContent = data.qualifyingReferrals;
+          setRewardRow('rew1', data.rewards.r1_colourPage);
+          setRewardRow('rew3', data.rewards.r3_passportPhotos);
+          setRewardRow('rew5', data.rewards.r5_priorityBadge);
+        }
+      } catch (err) {
+        showToast('Unable to fetch referrals right now');
+      }
+    }
+
+    function setRewardRow(id, unlocked) {
+      const el = document.getElementById(id);
+      const badge = el.querySelector('span:last-child');
+      if (unlocked) {
+        el.className = 'flex justify-between p-2 rounded-lg bg-emerald-50 text-emerald-800';
+        badge.textContent = 'Unlocked ✓';
+      } else {
+        el.className = 'flex justify-between p-2 rounded-lg bg-slate-50 text-slate-600';
+        badge.textContent = 'Locked';
+      }
+    }
+
+    // Admin
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+    async function adminLogin() {
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (!pin) return;
+      currentAdminPin = pin;
+      const ok = await fetchAdminOrders();
+      if (ok) {
+        document.getElementById('adminLoginBox').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+      }
+    }
+    async function fetchAdminOrders() {
+      try {
+        const res = await fetch(`${API_URL}?action=getOrders&pin=${encodeURIComponent(currentAdminPin)}`);
+        const data = await res.json();
+        if (!data.ok) {
+          showToast(data.error || 'Wrong PIN');
+          return false;
+        }
+        const tbody = document.getElementById('adminOrdersBody');
+        tbody.innerHTML = '';
+        data.orders.slice().reverse().forEach(o => {
+          const isPaid = o.status === 'Paid';
+          const isRew = o.rewardGiven === 'Yes';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="p-2 font-bold">${o.orderId}</td>
+            <td class="p-2">${o.name}<br><span class="text-slate-400">${o.whatsapp}</span></td>
+            <td class="p-2">${o.service}</td>
+            <td class="p-2 font-semibold">₹${o.amount}</td>
+            <td class="p-2">${o.referrer || '-'}</td>
+            <td class="p-2">
+              <button onclick="updateOrderStatus('${o.orderId}', '${isPaid ? 'Pending' : 'Paid'}')" class="px-2 py-1 rounded font-semibold ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${isPaid ? 'Paid ✓' : 'Mark Paid'}
+              </button>
+            </td>
+            <td class="p-2">
+              <button onclick="markReward('${o.orderId}', '${isRew ? 'No' : 'Yes'}')" class="px-2 py-1 rounded font-semibold ${isRew ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-600'}">
+                ${isRew ? 'Given ✓' : 'Mark Given'}
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+        return true;
+      } catch (err) {
+        showToast('Failed to load orders');
+        return false;
+      }
+    }
+    async function updateOrderStatus(orderId, status) {
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'updateStatus', pin: currentAdminPin, orderId, status })
+      });
+      showToast(`${orderId} marked ${status}`);
+      fetchAdminOrders();
+    }
+    async function markReward(orderId, rewardGiven) {
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'markRewardGiven', pin: currentAdminPin, orderId, rewardGiven })
+      });
+      showToast(`Reward updated for ${orderId}`);
+      fetchAdminOrders();
+    }
+  </script>
+</body>
+</html>
