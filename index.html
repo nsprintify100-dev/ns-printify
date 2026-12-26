@@ -357,13 +357,18 @@
     </div>
   </section>
 
-  <!-- Admin Modal -->
-  <div id="adminModal" class="fixed inset-0 bg-slate-900/60 hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-6">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="text-xl font-bold text-slate-900"><i class="fa-solid fa-shield-halved text-blue-700 mr-2"></i>Admin Panel</h3>
-        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 text-xl"><i class="fa-solid fa-xmark"></i></button>
+  <!-- Admin Modal (Full Screen) -->
+  <div id="adminModal" class="fixed inset-0 bg-slate-50 hidden z-50 overflow-y-auto">
+    <div class="max-w-5xl mx-auto p-4 md:p-6">
+      <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-4 sticky top-2 z-10">
+        <h3 class="text-lg md:text-xl font-bold text-slate-900">
+          <i class="fa-solid fa-shield-halved text-blue-700 mr-2"></i>Admin Panel
+        </h3>
+        <button onclick="closeAdminModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-sm font-semibold">
+          <i class="fa-solid fa-xmark mr-1"></i> Close
+        </button>
       </div>
+
 
       <!-- Login Box -->
       <div id="adminLoginBox" class="max-w-xs mx-auto py-8 text-center space-y-3">
@@ -372,33 +377,17 @@
         <button onclick="adminLogin()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl text-sm">Login</button>
       </div>
 
-      <!-- Dashboard -->
-      <div id="adminDashboard" class="hidden space-y-4">
-        <div class="flex flex-wrap justify-between items-center gap-2">
-          <p class="text-xs text-slate-500">Connected to Google Sheets Live Backend</p>
-          <button onclick="fetchAdminOrders()" class="bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold">
-            <i class="fa-solid fa-rotate mr-1"></i> Refresh
-          </button>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700">
-                <th class="p-2">OrderID</th>
-                <th class="p-2">Name / Phone</th>
-                <th class="p-2">Service</th>
-                <th class="p-2">Amt</th>
-                <th class="p-2">Referrer</th>
-                <th class="p-2">Status</th>
-                <th class="p-2">Reward</th>
-              </tr>
-            </thead>
-            <tbody id="adminOrdersBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
+       <!-- Admin Modal (Full Screen) -->
+  <div id="adminModal" class="fixed inset-0 bg-slate-50 hidden z-50 overflow-y-auto">
+    <div class="max-w-5xl mx-auto p-4 md:p-6">
+      <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-4 sticky top-2 z-10">
+        <h3 class="text-lg md:text-xl font-bold text-slate-900">
+          <i class="fa-solid fa-shield-halved text-blue-700 mr-2"></i>Admin Panel
+        </h3>
+        <button onclick="closeAdminModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-sm font-semibold">
+          <i class="fa-solid fa-xmark mr-1"></i> Close
+        </button>
       </div>
-    </div>
-  </div>
 
   <!-- Footer -->
   <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6 px-4">
@@ -572,31 +561,42 @@
           showToast(data.error || 'Wrong PIN');
           return false;
         }
-        const tbody = document.getElementById('adminOrdersBody');
-        tbody.innerHTML = '';
+                const container = document.getElementById('adminOrdersBody');
+        container.innerHTML = '';
+        if (!data.orders.length) {
+          container.innerHTML = '<p class="text-sm text-slate-500 text-center py-8">No orders yet.</p>';
+          return true;
+        }
         data.orders.slice().reverse().forEach(o => {
           const isPaid = o.status === 'Paid';
           const isRew = o.rewardGiven === 'Yes';
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td class="p-2 font-bold">${o.orderId}</td>
-            <td class="p-2">${o.name}<br><span class="text-slate-400">${o.whatsapp}</span></td>
-            <td class="p-2">${o.service}</td>
-            <td class="p-2 font-semibold">₹${o.amount}</td>
-            <td class="p-2">${o.referrer || '-'}</td>
-            <td class="p-2">
-              <button onclick="updateOrderStatus('${o.orderId}', '${isPaid ? 'Pending' : 'Paid'}')" class="px-2 py-1 rounded font-semibold ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2 text-sm';
+          card.innerHTML = `
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="font-extrabold text-blue-700">${o.orderId}</p>
+                <p class="font-bold text-slate-900">${o.name} <span class="text-slate-500 font-normal">(${o.whatsapp})</span></p>
+              </div>
+              <p class="text-lg font-extrabold text-slate-900">₹${o.amount}</p>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1 bg-slate-50 p-3 rounded-xl">
+              <p><strong>Service:</strong> ${o.service} | <strong>Binding:</strong> ${o.binding}</p>
+              <p><strong>Gate:</strong> ${o.gate} • ${o.timeSlot}</p>
+              <p><strong>Referrer:</strong> ${o.referrer || 'None'}</p>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button onclick="updateOrderStatus('${o.orderId}', '${isPaid ? 'Pending' : 'Paid'}')" class="flex-1 py-2 rounded-xl text-xs font-bold ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
                 ${isPaid ? 'Paid ✓' : 'Mark Paid'}
               </button>
-            </td>
-            <td class="p-2">
-              <button onclick="markReward('${o.orderId}', '${isRew ? 'No' : 'Yes'}')" class="px-2 py-1 rounded font-semibold ${isRew ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-600'}">
-                ${isRew ? 'Given ✓' : 'Mark Given'}
+              <button onclick="markReward('${o.orderId}', '${isRew ? 'No' : 'Yes'}')" class="flex-1 py-2 rounded-xl text-xs font-bold ${isRew ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-700'}">
+                ${isRew ? 'Reward Given ✓' : 'Mark Reward Given'}
               </button>
-            </td>
+            </div>
           `;
-          tbody.appendChild(tr);
+          container.appendChild(card);
         });
+
         return true;
       } catch (err) {
         showToast('Failed to load orders');
