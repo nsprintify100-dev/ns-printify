@@ -274,12 +274,6 @@
         </div>
       </div>
 
-      <!-- Auto Order Amount -->
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Estimated Order Amount (₹) <span class="text-slate-400 font-normal">(Auto-filled from Calculator)</span></label>
-        <input id="ordAmount" type="text" readonly value="32.00" class="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-100 text-sm font-bold text-blue-700 cursor-not-allowed" />
-      </div>
-
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Binding</label>
@@ -306,11 +300,20 @@
         </div>
       </div>
 
-      <!-- Direct File Upload -->
+           <!-- Direct File Upload -->
       <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Upload Document / Photo * <span class="text-slate-400 font-normal">(PDF, JPG, PNG — Max 5MB)</span></label>
-        <input id="ordFile" type="file" accept=".pdf,.jpg,.jpeg,.png" required class="w-full p-2.5 rounded-xl border border-slate-300 text-sm bg-white file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
-        <p class="text-[11px] text-slate-500 mt-1">Saves directly to Google Drive. No need to send on WhatsApp!</p>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Upload Document / Photo <span class="text-slate-400 font-normal">(PDF, JPG, PNG — Up to 25MB direct upload)</span></label>
+        <input id="ordFile" type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFileCheck()" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm bg-white file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+        <p class="text-[11px] text-slate-500 mt-1">Files under 25MB save directly to Google Drive.</p>
+
+        <!-- 25MB+ WhatsApp Suggestion Box -->
+        <div id="largeFileBox" class="hidden mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2">
+          <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> File is larger than 25MB!</p>
+          <p>To avoid upload failure, please submit the order first and send this file directly on WhatsApp.</p>
+          <a id="largeFileWaBtn" href="#" target="_blank" class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-lg">
+            <i class="fa-brands fa-whatsapp mr-1"></i> Send File on WhatsApp
+          </a>
+        </div>
       </div>
 
       <div>
@@ -475,7 +478,6 @@
       document.getElementById('calcBindCost').textContent = '₹' + bindCost;
       document.getElementById('calcDeliv').textContent = deliv === 0 ? 'FREE' : '₹20';
       document.getElementById('calcTotal').textContent = '₹' + total.toFixed(2);
-      document.getElementById('ordAmount').value = total.toFixed(2);
     }
     updateCalc();
 
@@ -500,7 +502,32 @@
       showToast('Estimate copied to Order Form!');
     }
 
-    // Submit Order with Direct File Upload
+    let isLargeFile = false;
+
+    function handleFileCheck() {
+      const fileInput = document.getElementById('ordFile');
+      const largeBox = document.getElementById('largeFileBox');
+      const waBtn = document.getElementById('largeFileWaBtn');
+      const file = fileInput.files[0];
+
+      if (!file) {
+        largeBox.classList.add('hidden');
+        isLargeFile = false;
+        return;
+      }
+
+      if (file.size > 25 * 1024 * 1024) {
+        isLargeFile = true;
+        largeBox.classList.remove('hidden');
+        const msg = encodeURIComponent(`Hi NS Printify! I have a large file (${(file.size / (1024 * 1024)).toFixed(1)}MB) for printing: ${file.name}`);
+        waBtn.href = `https://wa.me/${ADMIN_WA}?text=${msg}`;
+      } else {
+        isLargeFile = false;
+        largeBox.classList.add('hidden');
+      }
+    }
+
+    // Submit Order with Direct File Upload (or WhatsApp fallback for >25MB)
     async function submitOrder(e) {
       e.preventDefault();
       const phone = document.getElementById('ordPhone').value.trim();
@@ -513,42 +540,42 @@
       const fileInput = document.getElementById('ordFile');
       const file = fileInput.files[0];
       if (!file) {
-        showToast('Please upload your file!');
-        return;
-      }
-      if (file.size > 5 * 1024 * 1024) {
-        showToast('File size must be under 5MB!');
+        showToast('Please select your file!');
         return;
       }
 
       const selectedService = document.querySelector('input[name="ordServiceRadio"]:checked').value;
-      const amountVal = Number(document.getElementById('ordAmount').value) || 0;
-
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = 'Uploading file & submitting...';
+      btn.textContent = isLargeFile ? 'Placing order...' : 'Uploading file & submitting...';
 
       try {
-        const base64Data = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result.split(',')[1]);
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
+        let base64Data = '';
+        let fileName = file.name;
+        let fileType = file.type;
+
+        if (!isLargeFile) {
+          base64Data = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          });
+        }
 
         const payload = {
           action: 'createOrder',
           name: document.getElementById('ordName').value.trim(),
           whatsapp: phone,
           service: selectedService,
-          amount: amountVal,
+          amount: 0,
           binding: document.getElementById('ordBinding').value,
-          delivery: amountVal >= 150 ? 0 : 20,
+          delivery: 0,
           gate: document.getElementById('ordGate').value,
           timeSlot: document.getElementById('ordSlot').value,
           referrer: ref,
-          fileName: file.name,
-          fileType: file.type,
+          fileName: isLargeFile ? '' : fileName,
+          fileType: isLargeFile ? '' : fileType,
           fileData: base64Data
         };
 
@@ -560,18 +587,25 @@
         const data = await res.json();
         if (data.ok) {
           document.getElementById('successOrderId').textContent = data.orderId;
-          const waMsg = encodeURIComponent(`Hi NS Printify! Order ID: ${data.orderId}\nName: ${payload.name}\nService: ${payload.service}\nBinding: ${payload.binding}\nAmount: ₹${payload.amount}\nGate: ${payload.gate} (${payload.timeSlot})\nFile uploaded on website.`);
+          const fileNote = isLargeFile ? `Large file (${(file.size / (1024 * 1024)).toFixed(1)}MB) — sending here on WhatsApp.` : 'File uploaded on website.';
+          const waMsg = encodeURIComponent(`Hi NS Printify! Order ID: ${data.orderId}\nName: ${payload.name}\nService: ${payload.service}\nBinding: ${payload.binding}\nGate: ${payload.gate} (${payload.timeSlot})\n${fileNote}`);
           document.getElementById('waSendLink').href = `https://wa.me/${ADMIN_WA}?text=${waMsg}`;
           document.getElementById('orderSuccess').classList.remove('hidden');
           document.getElementById('orderForm').reset();
+          handleFileCheck();
           updateCalc();
-          showToast('Order placed! ID: ' + data.orderId);
+          showToast(isLargeFile ? 'Order placed! Send file on WhatsApp now.' : 'Order placed! ID: ' + data.orderId);
         } else {
           showToast('Error: ' + (data.error || 'Could not save order'));
         }
       } catch (err) {
         showToast('Network error. Please try again.');
       } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> Submit Order';
+      }
+    }
+ {
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> Submit Order';
       }
